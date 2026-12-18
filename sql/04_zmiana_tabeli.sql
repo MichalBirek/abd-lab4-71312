@@ -1,4 +1,6 @@
-SET lock_timeout = '2s';
+SET lock_timeout = '8s';
 
 ALTER TABLE konta
-ALTER COLUMN saldo TYPE NUMERIC(14, 2);
+ADD COLUMN saldo_nowe NUMERIC(14, 2);
+
+UPDATE konta SET saldo_nowe = saldo;
